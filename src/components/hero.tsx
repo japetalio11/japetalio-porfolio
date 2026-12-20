@@ -104,18 +104,6 @@ export function Hero() {
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         className="space-y-7"
       >
-        {/* Availability status — crisp white neo-brutalist badge */}
-        <div
-          style={{ boxShadow: "3px 3px 0px var(--accent-1)" }}
-          className="inline-flex items-center gap-2.5 rounded-none border-[1.5px] border-foreground bg-[#F5EFE8] px-3 py-1.5 font-mono text-micro font-medium text-[#0B0A0A]"
-        >
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-85" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#10B981] shadow-[0_0_8px_2px_rgba(16,185,129,0.7)]" />
-          </span>
-          <span>available for work</span>
-        </div>
-
         {/* Large Display Name + handwritten curved-arrow annotation */}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <img

@@ -124,26 +124,42 @@ export function Header({ onNavigate }: HeaderProps) {
           />
         </a>
 
-        <button
-          type="button"
-          data-cursor="pointer"
-          onClick={toggleTheme}
-          aria-label={`Switch to ${theme === "marple" ? "Forest" : "Marple"} theme`}
-          title={`Switch theme [T] — currently ${theme}`}
-          style={{
-            boxShadow: theme === "forest" ? "3px 3px 0px #6B9071" : "3px 3px 0px #CA2851",
-          }}
-          className="pointer-events-auto inline-flex h-8 items-center gap-2 rounded-none border-[1.5px] border-foreground bg-card/95 px-2.5 font-mono text-micro text-foreground backdrop-blur-md transition-transform duration-150 hover:-translate-y-0.5"
-        >
-          <Palette size={14} weight="duotone" className="text-[var(--accent-3)]" />
-          <span className="hidden sm:inline">{theme}</span>
-          <span
-            className="h-2.5 w-2.5 rounded-none"
+        <div className="pointer-events-auto flex items-center gap-2.5">
+          {/* Availability badge right before theme switcher */}
+          <div
             style={{
-              backgroundColor: theme === "forest" ? "#6B9071" : "#CA2851",
+              boxShadow: theme === "forest" ? "3px 3px 0px #6B9071" : "3px 3px 0px #CA2851",
             }}
-          />
-        </button>
+            className="inline-flex h-8 items-center gap-2 rounded-none border-[1.5px] border-foreground bg-[#F5EFE8] px-2.5 font-mono text-micro font-medium text-[#0B0A0A]"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-85" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#10B981] shadow-[0_0_8px_2px_rgba(16,185,129,0.7)]" />
+            </span>
+            <span>available for work</span>
+          </div>
+
+          <button
+            type="button"
+            data-cursor="pointer"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "marple" ? "Forest" : "Marple"} theme`}
+            title={`Switch theme [T] — currently ${theme}`}
+            style={{
+              boxShadow: theme === "forest" ? "3px 3px 0px #6B9071" : "3px 3px 0px #CA2851",
+            }}
+            className="inline-flex h-8 items-center gap-2 rounded-none border-[1.5px] border-foreground bg-card/95 px-2.5 font-mono text-micro text-foreground backdrop-blur-md transition-transform duration-150 hover:-translate-y-0.5"
+          >
+            <Palette size={14} weight="duotone" className="text-[var(--accent-3)]" />
+            <span className="hidden sm:inline">{theme}</span>
+            <span
+              className="h-2.5 w-2.5 rounded-none"
+              style={{
+                backgroundColor: theme === "forest" ? "#6B9071" : "#CA2851",
+              }}
+            />
+          </button>
+        </div>
       </div>
 
       {/* Notion-style floating left-side TOC (always on desktop; slide up/down on mobile) */}
