@@ -217,7 +217,7 @@ export function Hero() {
         <div className="flex items-center gap-2 font-mono text-micro text-muted-foreground tabular-nums">
           <PixelCoffee />
           <span>
-            pili, philippines · <span className="text-[#FFE3B3]">{time}</span> pht
+            Pili, Philippines · <span className="text-[#FFE3B3]">{time}</span> PHT
           </span>
         </div>
 

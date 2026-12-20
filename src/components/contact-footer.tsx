@@ -25,7 +25,7 @@ export function ContactFooter() {
       {/* Simplified minimal footer row */}
       <div className="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="font-mono text-micro text-muted-foreground">
-          © 2026 joseph angelo petalio
+          © 2026 Joseph Angelo Petalio
         </div>
 
         <nav aria-label="Footer links" className="flex flex-wrap items-center gap-x-6 gap-y-2">
