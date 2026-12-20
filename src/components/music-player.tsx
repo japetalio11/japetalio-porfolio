@@ -64,9 +64,25 @@ export function MusicPlayer() {
 
   const embedContainerRef = useRef<HTMLDivElement>(null);
   const controllerRef = useRef<SpotifyEmbedController | null>(null);
+  const closeTimerRef = useRef<number | null>(null);
   const prevThemeRef = useRef<Theme>(theme);
   const playingRef = useRef(playing);
   playingRef.current = playing;
+
+  const openPopover = () => {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setHovered(true);
+  };
+
+  const scheduleClosePopover = () => {
+    if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = window.setTimeout(() => {
+      setHovered(false);
+    }, 140);
+  };
 
   useEffect(() => {
     let mounted = true;
@@ -197,13 +213,11 @@ export function MusicPlayer() {
         )}
       </AnimatePresence>
 
-      <div
-        className="fixed right-5 bottom-5 z-50 flex flex-col items-end"
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-      >
+      <div className="pointer-events-none fixed right-5 bottom-5 z-50 flex flex-col items-end">
         {/* Keep Spotify iframe mounted so audio continues playing when not hovered */}
         <div
+          onMouseEnter={openPopover}
+          onMouseLeave={scheduleClosePopover}
           style={{ boxShadow: `3px 3px 0px ${shadowAccent}` }}
           className={[
             "mb-2.5 w-72 rounded-none border-[1.5px] border-foreground bg-card/95 p-2.5 backdrop-blur-md transition-all duration-200",
@@ -264,12 +278,14 @@ export function MusicPlayer() {
         <button
           type="button"
           data-cursor="pointer"
+          onMouseEnter={openPopover}
+          onMouseLeave={scheduleClosePopover}
           onClick={handleTogglePlay}
           disabled={!ready}
           aria-pressed={playing}
           aria-label={playing ? "Pause music" : "Listen to what i like"}
           style={{ boxShadow: playing ? `3px 3px 0px ${activeShadow}` : `3px 3px 0px ${shadowAccent}` }}
-          className="inline-flex items-center gap-2.5 rounded-none border-[1.5px] border-foreground bg-card/95 px-3.5 py-2 font-mono text-micro text-foreground backdrop-blur-md transition-transform duration-150 hover:-translate-y-0.5 disabled:opacity-70"
+          className="pointer-events-auto inline-flex items-center gap-2.5 rounded-none border-[1.5px] border-foreground bg-card/95 px-3.5 py-2 font-mono text-micro text-foreground backdrop-blur-md transition-transform duration-150 hover:-translate-y-0.5 disabled:opacity-70"
         >
           <span className="flex h-5 w-5 items-center justify-center bg-[var(--accent-4)] text-[#0B0A0A]">
             {playing ? <Pause size={11} weight="fill" /> : <Play size={11} weight="fill" />}

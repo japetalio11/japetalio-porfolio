@@ -40,20 +40,6 @@ export function ContactFooter() {
             <span>{copied ? "copied email" : SITE_META.email}</span>
           </button>
 
-          {SITE_META.socials.map((social) => (
-            <a
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cursor="pointer"
-              className="link-underline gap-1 font-mono text-micro text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <span>{social.label.toLowerCase()}</span>
-              <ArrowUpRight size={12} weight="bold" />
-            </a>
-          ))}
-
           <a
             href={SITE_META.cvPath}
             target="_blank"
