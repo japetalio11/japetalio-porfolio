@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { TypingTitle } from "@/components/scroll-effects";
 
@@ -9,54 +9,56 @@ export interface StickerItem {
   label: string;
   x: number;
   y: number;
+  mobileX: number;
+  mobileY: number;
   rotate?: number;
   width?: number;
+  mobileWidth?: number;
   framed?: boolean;
 }
 
 /**
  * Add your own stickers here (drop images into `public/stickers/`):
- *
- * {
- *   id: "my-sticker",
- *   src: "/stickers/my-sticker.png",
- *   alt: "My sticker",
- *   x: 80,
- *   y: 60,
- *   rotate: -4,
- *   width: 120,
- * }
  */
 const STICKERS: StickerItem[] = [
   {
     id: "dinner-crew",
-    src: "/stickers/dinner-sticker.png",
+    src: "/stickers/dinner-sticker.webp",
     alt: "Dinner with the crew",
     label: "post regional startup competition",
     x: 56,
     y: 72,
+    mobileX: 18,
+    mobileY: 28,
     rotate: -4,
     width: 175,
+    mobileWidth: 130,
   },
   {
     id: "date-night",
-    src: "/stickers/date-sticker.png",
+    src: "/stickers/date-sticker.webp",
     alt: "With the wife",
     label: "with the wife",
     x: 275,
     y: 84,
+    mobileX: 120,
+    mobileY: 44,
     rotate: 4,
     width: 155,
+    mobileWidth: 115,
   },
   {
     id: "poe2-duelist",
-    src: "/stickers/poe2-duelist.png",
+    src: "/stickers/poe2-duelist.webp",
     alt: "CAPTAINJJ — Level 28 Duelist",
     label: "50hrs poe2",
     x: 475,
     y: 44,
+    mobileX: 28,
+    mobileY: 138,
     rotate: -3,
     width: 130,
+    mobileWidth: 96,
   },
   {
     id: "backtesting",
@@ -65,8 +67,11 @@ const STICKERS: StickerItem[] = [
     label: "backtesting",
     x: 195,
     y: 225,
+    mobileX: 112,
+    mobileY: 186,
     rotate: -2,
     width: 150,
+    mobileWidth: 120,
     framed: true,
   },
   {
@@ -76,8 +81,11 @@ const STICKERS: StickerItem[] = [
     label: "reading blue lock",
     x: 425,
     y: 205,
+    mobileX: 24,
+    mobileY: 248,
     rotate: 3,
     width: 120,
+    mobileWidth: 96,
     framed: true,
   },
 ];
@@ -86,6 +94,17 @@ export function LifeCanvas() {
   const canvasRef = useRef<HTMLDivElement>(null);
   const topZRef = useRef(10);
   const [zMap, setZMap] = useState<Record<string, number>>({});
+  const [isMobile, setIsMobile] = useState<boolean>(() =>
+    typeof window !== "undefined" ? window.innerWidth < 640 : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   const bringToFront = (id: string) => {
     topZRef.current += 1;
@@ -114,42 +133,50 @@ export function LifeCanvas() {
           backgroundSize: "20px 20px",
         }}
       >
-        {STICKERS.map((sticker) => (
-          <motion.div
-            key={sticker.id}
-            drag
-            dragConstraints={canvasRef}
-            dragElastic={0.12}
-            dragMomentum={false}
-            initial={{ x: sticker.x, y: sticker.y, rotate: sticker.rotate ?? 0 }}
-            whileHover={{ scale: 1.04 }}
-            whileDrag={{ scale: 1.08, cursor: "grabbing" }}
-            onPointerDown={() => bringToFront(sticker.id)}
-            style={{ zIndex: zMap[sticker.id] ?? 1 }}
-            className="group absolute top-0 left-0 cursor-grab select-none active:cursor-grabbing"
-          >
-            {/* Hover title popup */}
-            <div
-              style={{ boxShadow: "2px 2px 0px #CA2851" }}
-              className="pointer-events-none absolute -top-9 left-1/2 z-20 -translate-x-1/2 translate-y-1.5 whitespace-nowrap rounded-none border border-[#0B0A0A] bg-[#FFE3B3] px-2.5 py-1 font-mono text-micro font-medium text-[#0B0A0A] opacity-0 transition-all duration-150 group-hover:translate-y-0 group-hover:opacity-100"
-            >
-              {sticker.label}
-            </div>
+        {STICKERS.map((sticker) => {
+          const x = isMobile ? sticker.mobileX : sticker.x;
+          const y = isMobile ? sticker.mobileY : sticker.y;
+          const width = isMobile ? (sticker.mobileWidth ?? 115) : (sticker.width ?? 160);
 
-            <img
-              src={sticker.src}
-              alt={sticker.alt}
-              draggable={false}
-              style={{ width: sticker.width ?? 160 }}
-              className={[
-                "pointer-events-none h-auto select-none drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)]",
-                sticker.framed
-                  ? "rounded-xl border-[6px] border-[#F5EFE8] outline outline-1 outline-[#0B0A0A]/40"
-                  : "",
-              ].join(" ")}
-            />
-          </motion.div>
-        ))}
+          return (
+            <motion.div
+              key={`${sticker.id}-${isMobile ? "m" : "d"}`}
+              drag
+              dragConstraints={canvasRef}
+              dragElastic={0.12}
+              dragMomentum={false}
+              initial={{ x, y, rotate: sticker.rotate ?? 0 }}
+              whileHover={{ scale: 1.04 }}
+              whileDrag={{ scale: 1.08, cursor: "grabbing" }}
+              onPointerDown={() => bringToFront(sticker.id)}
+              style={{ zIndex: zMap[sticker.id] ?? 1 }}
+              className="group absolute top-0 left-0 cursor-grab select-none active:cursor-grabbing"
+            >
+              {/* Hover title popup */}
+              <div
+                style={{ boxShadow: "2px 2px 0px #CA2851" }}
+                className="pointer-events-none absolute -top-9 left-1/2 z-20 -translate-x-1/2 translate-y-1.5 whitespace-nowrap rounded-none border border-[#0B0A0A] bg-[#FFE3B3] px-2.5 py-1 font-mono text-micro font-medium text-[#0B0A0A] opacity-0 transition-all duration-150 group-hover:translate-y-0 group-hover:opacity-100"
+              >
+                {sticker.label}
+              </div>
+
+              <img
+                src={sticker.src}
+                alt={sticker.alt}
+                loading="eager"
+                decoding="async"
+                draggable={false}
+                style={{ width }}
+                className={[
+                  "pointer-events-none h-auto select-none drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)]",
+                  sticker.framed
+                    ? "rounded-xl border-[6px] border-[#F5EFE8] outline outline-1 outline-[#0B0A0A]/40"
+                    : "",
+                ].join(" ")}
+              />
+            </motion.div>
+          );
+        })}
       </div>
     </section>
   );
