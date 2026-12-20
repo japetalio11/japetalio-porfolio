@@ -18,7 +18,27 @@ export function ContactFooter() {
   };
 
   return (
-    <footer id="contact" className="scroll-mt-20 pt-8 pb-24">
+    <footer id="contact" className="scroll-mt-20 pt-10 pb-24">
+      {/* Centered closing CTA above 8-bit animation */}
+      <div className="mb-10 flex flex-col items-center text-center">
+        <h2 className="max-w-lg text-heading font-semibold tracking-[-0.03em] text-foreground">
+          have a product or something in mind?{" "}
+          <span className="font-serif font-normal italic text-[var(--accent-3)]">
+            let’s connect
+          </span>
+        </h2>
+
+        <a
+          href={`mailto:${SITE_META.email}`}
+          data-cursor="pointer"
+          style={{ boxShadow: "3px 3px 0px var(--accent-1)" }}
+          className="mt-5 inline-flex h-11 items-center gap-2 rounded-none border-[1.5px] border-foreground bg-[var(--accent-4)] px-6 font-mono text-body font-medium text-[#0B0A0A] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[var(--accent-3)]"
+        >
+          <span>get in touch</span>
+          <ArrowUpRight size={15} weight="bold" />
+        </a>
+      </div>
+
       {/* Large 8-bit animation banner in footer */}
       <PixelTrack />
 
