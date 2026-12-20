@@ -1,0 +1,326 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* 3 Typography Families */
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Caveat Variable", cursive;
+
+  /* 3 Core Font Sizes */
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.4;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.65;
+  --text-heading: 2rem;
+  --text-heading--line-height: 1.15;
+
+  /* 4-Step Spacing Principles */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 3.5rem;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Marple palette tokens */
+  --color-marple-crimson: #ca2851;
+  --color-marple-coral: #ff6766;
+  --color-marple-amber: #ffb173;
+  --color-marple-cream: #ffe3b3;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root,
+.dark {
+  --background: #0b0a0a;
+  --foreground: #f5efe8;
+  --card: #121110;
+  --card-foreground: #f5efe8;
+  --popover: #121110;
+  --popover-foreground: #f5efe8;
+  --primary: #ffe3b3;
+  --primary-foreground: #0b0a0a;
+  --secondary: #1a1817;
+  --secondary-foreground: #f5efe8;
+  --muted: #1a1817;
+  --muted-foreground: #a59c95;
+  --accent: #1a1817;
+  --accent-foreground: #ffe3b3;
+  --destructive: #ca2851;
+  --border: #24211f;
+  --input: #24211f;
+  --ring: #ffb173;
+  --accent-1: #ca2851;
+  --accent-2: #ff6766;
+  --accent-3: #ffb173;
+  --accent-4: #ffe3b3;
+  --radius: 0.5rem;
+}
+
+/* Forest Dark Theme (#0F2A1D, #375534, #6B9071, #AEC3B0, #E3EED4) */
+[data-theme="forest"] {
+  --background: #081710;
+  --foreground: #e3eed4;
+  --card: #0f2a1d;
+  --card-foreground: #e3eed4;
+  --popover: #0f2a1d;
+  --popover-foreground: #e3eed4;
+  --primary: #e3eed4;
+  --primary-foreground: #081710;
+  --secondary: #193826;
+  --secondary-foreground: #e3eed4;
+  --muted: #193826;
+  --muted-foreground: #aec3b0;
+  --accent: #375534;
+  --accent-foreground: #e3eed4;
+  --destructive: #6b9071;
+  --border: #2b4a33;
+  --input: #2b4a33;
+  --ring: #aec3b0;
+  --accent-1: #375534;
+  --accent-2: #6b9071;
+  --accent-3: #aec3b0;
+  --accent-4: #e3eed4;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: auto;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans leading-relaxed;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image: radial-gradient(rgba(29, 27, 26, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(rgba(255, 227, 179, 0.12) 1px, transparent 1px),
+      radial-gradient(55% 32% at 50% -4%, rgba(202, 40, 81, 0.16) 0%, rgba(255, 103, 102, 0.06) 42%, transparent 78%),
+      radial-gradient(40% 28% at 12% 38%, rgba(255, 177, 115, 0.08) 0%, transparent 72%),
+      radial-gradient(42% 30% at 88% 76%, rgba(202, 40, 81, 0.09) 0%, rgba(255, 227, 179, 0.04) 48%, transparent 76%);
+    background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
+    background-attachment: fixed;
+  }
+
+  [data-theme="forest"] body {
+    background-image:
+      radial-gradient(rgba(227, 238, 212, 0.13) 1px, transparent 1px),
+      radial-gradient(55% 32% at 50% -4%, rgba(107, 144, 113, 0.22) 0%, rgba(55, 85, 52, 0.12) 45%, transparent 78%),
+      radial-gradient(40% 28% at 12% 38%, rgba(174, 195, 176, 0.1) 0%, transparent 72%),
+      radial-gradient(42% 30% at 88% 76%, rgba(55, 85, 52, 0.18) 0%, rgba(227, 238, 212, 0.05) 48%, transparent 76%);
+    background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background-color: var(--accent-1);
+    color: var(--accent-4);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.03em;
+  }
+
+  /* Hide native cursor on fine-pointer desktop devices when custom cursor is active */
+  @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    html.custom-cursor-active,
+    html.custom-cursor-active * {
+      cursor: none !important;
+    }
+  }
+
+  :is(a, button, [role="button"], input, [tabindex]):focus-visible {
+    outline: 1px solid #ffb173;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth animated underline for buttons and links */
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1.5px;
+  width: 100%;
+  background: linear-gradient(90deg, #ca2851, #ff6766, #ffb173, #ffe3b3);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-underline:hover::after,
+.group:hover .link-underline::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Hide scrollbar on horizontal work carousel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 8-bit stepped pixel animations */
+@keyframes pixel-patrol {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(calc(min(540px, 64vw)));
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pixel-flip {
+  0%,
+  49.9% {
+    transform: scaleX(1);
+  }
+  50%,
+  100% {
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes pixel-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes pixel-steam {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-1px);
+    opacity: 0.35;
+  }
+}
+
+@keyframes pixel-blink {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+.pixel-patrol {
+  animation: pixel-patrol 18s steps(90, end) infinite;
+}
+
+.pixel-flip {
+  animation: pixel-flip 18s steps(1, end) infinite;
+}
+
+.pixel-bob {
+  animation: pixel-bob 0.45s steps(2, end) infinite;
+}
+
+.pixel-steam {
+  animation: pixel-steam 1.2s steps(2, end) infinite;
+}
+
+.pixel-blink {
+  animation: pixel-blink 1.6s steps(2, end) infinite;
+}
+
+.pixel-blink-delayed {
+  animation: pixel-blink 1.6s steps(2, end) 0.8s infinite;
+}
+
+/* Smooth infinite carousel moving to the right */
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-right {
+  animation: marquee-right 34s linear infinite;
+}
+
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-patrol,
+  .pixel-bob,
+  .pixel-steam,
+  .pixel-blink,
+  .pixel-blink-delayed,
+  .animate-marquee-right {
+    animation: none;
+  }
+}

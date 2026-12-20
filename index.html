@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Joseph Angelo Petalio — Full Stack Software Engineer & Product Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Joseph Angelo Petalio — Full Stack Software Engineer & Product Developer building performant web systems, offline-first healthcare tools, and cloud-native applications."
+    />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("jap-portfolio-theme");
+          if (t === "light") {
+            document.documentElement.classList.remove("dark");
+          } else {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
