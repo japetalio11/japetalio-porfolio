@@ -258,7 +258,7 @@ export function Hero() {
         </div>
 
         {/* Condensed "my stack" actual brand logos (no enclosing cards) */}
-        <div id="stack" className="scroll-mt-20 space-y-2.5 pt-2">
+        <div id="stack" className="scroll-mt-20 space-y-2.5 pt-24 sm:pt-28">
           <div className="font-serif text-xl italic text-muted-foreground">my stack</div>
           <div className="flex flex-wrap items-center gap-4">
             {STACK_LOGOS.map(({ label, src, invertDark }) => (
