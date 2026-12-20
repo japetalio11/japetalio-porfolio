@@ -175,7 +175,7 @@ export function LifeCanvas() {
                   "pointer-events-none block h-auto select-none",
                   sticker.framed
                     ? "rounded-xl border-[6px] border-[#F5EFE8] shadow-[0_10px_20px_rgba(0,0,0,0.55)] outline outline-1 outline-[#0B0A0A]/40"
-                    : "drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)]",
+                    : "",
                 ].join(" ")}
               />
             </motion.div>

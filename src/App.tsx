@@ -64,9 +64,7 @@ export default function App() {
           <Recognition />
         </ScrollReveal>
         <ScrollDivider />
-        <ScrollReveal>
-          <LifeCanvas />
-        </ScrollReveal>
+        <LifeCanvas />
         <ScrollReveal>
           <ContactFooter />
         </ScrollReveal>
