@@ -133,7 +133,7 @@ export function LifeCanvas() {
           backgroundSize: "20px 20px",
         }}
       >
-        {STICKERS.map((sticker) => {
+        {STICKERS.map((sticker, idx) => {
           const x = isMobile ? sticker.mobileX : sticker.x;
           const y = isMobile ? sticker.mobileY : sticker.y;
           const width = isMobile ? (sticker.mobileWidth ?? 115) : (sticker.width ?? 160);
@@ -149,7 +149,11 @@ export function LifeCanvas() {
               whileHover={{ scale: 1.04 }}
               whileDrag={{ scale: 1.08, cursor: "grabbing" }}
               onPointerDown={() => bringToFront(sticker.id)}
-              style={{ zIndex: zMap[sticker.id] ?? 1 }}
+              style={{
+                zIndex: zMap[sticker.id] ?? idx + 1,
+                WebkitBackfaceVisibility: "hidden",
+                backfaceVisibility: "hidden",
+              }}
               className="group absolute top-0 left-0 cursor-grab select-none active:cursor-grabbing"
             >
               {/* Hover title popup */}
@@ -164,14 +168,14 @@ export function LifeCanvas() {
                 src={sticker.src}
                 alt={sticker.alt}
                 loading="eager"
-                decoding="async"
+                decoding="sync"
                 draggable={false}
-                style={{ width }}
+                style={{ width, maxWidth: "none" }}
                 className={[
-                  "pointer-events-none h-auto select-none drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)]",
+                  "pointer-events-none block h-auto select-none",
                   sticker.framed
-                    ? "rounded-xl border-[6px] border-[#F5EFE8] outline outline-1 outline-[#0B0A0A]/40"
-                    : "",
+                    ? "rounded-xl border-[6px] border-[#F5EFE8] shadow-[0_10px_20px_rgba(0,0,0,0.55)] outline outline-1 outline-[#0B0A0A]/40"
+                    : "drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)]",
                 ].join(" ")}
               />
             </motion.div>
