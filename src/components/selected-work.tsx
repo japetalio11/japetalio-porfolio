@@ -28,23 +28,23 @@ export function SelectedWork() {
     const el = trackRef.current;
     if (!el) return;
 
-    // Start halfway so rightward auto-scroll (decrementing scrollLeft) has room immediately
-    el.scrollLeft = el.scrollWidth / 2;
+    // Start slightly past 0 so both directions have room to wrap seamlessly
+    el.scrollLeft = 4;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
 
     let rafId = 0;
-    const speed = 0.7; // px per frame moving to the right
+    const speed = 0.7; // px per frame moving right to left
 
     const tick = () => {
       if (!pausedRef.current && !draggingRef.current && el) {
-        el.scrollLeft -= speed;
+        el.scrollLeft += speed;
         const half = el.scrollWidth / 2;
-        if (el.scrollLeft <= 0) {
-          el.scrollLeft += half;
-        } else if (el.scrollLeft >= half) {
+        if (el.scrollLeft >= half) {
           el.scrollLeft -= half;
+        } else if (el.scrollLeft <= 0) {
+          el.scrollLeft += half;
         }
       }
       rafId = requestAnimationFrame(tick);
