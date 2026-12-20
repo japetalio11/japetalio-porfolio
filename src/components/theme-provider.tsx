@@ -10,23 +10,13 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-const STORAGE_KEY = "jap-portfolio-palette";
-
-function getInitialTheme(): Theme {
-  if (typeof window === "undefined") return "marple";
-  const stored = window.localStorage.getItem(STORAGE_KEY);
-  if (stored === "marple" || stored === "forest") return stored;
-  return "marple";
-}
-
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(getInitialTheme);
+  const [theme, setThemeState] = useState<Theme>("marple");
 
   useEffect(() => {
     const root = document.documentElement;
     root.classList.add("dark");
     root.setAttribute("data-theme", theme);
-    window.localStorage.setItem(STORAGE_KEY, theme);
   }, [theme]);
 
   const setTheme = (next: Theme) => setThemeState(next);
