@@ -105,10 +105,13 @@ export function Header({ onNavigate }: HeaderProps) {
         </button>
       </div>
 
-      {/* Notion-style floating left-side TOC */}
+      {/* Notion-style floating left-side TOC (always on desktop, fades in on scroll for mobile) */}
       <nav
         aria-label="Page sections"
-        className="group/toc fixed top-1/2 left-5 z-40 hidden -translate-y-1/2 flex-col gap-2.5 lg:flex"
+        className={[
+          "group/toc fixed top-1/2 left-2.5 z-40 flex -translate-y-1/2 flex-col gap-2.5 transition-opacity duration-300 lg:left-5 lg:opacity-100",
+          scrolled ? "opacity-90" : "pointer-events-none opacity-0 lg:pointer-events-auto",
+        ].join(" ")}
       >
         {SECTIONS.map(({ id, label }) => {
           const isActive = activeId === id;
