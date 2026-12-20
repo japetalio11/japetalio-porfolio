@@ -69,6 +69,17 @@ const STICKERS: StickerItem[] = [
     width: 150,
     framed: true,
   },
+  {
+    id: "blue-lock",
+    src: "/stickers/blue-lock.webp",
+    alt: "Blue Lock manga panel",
+    label: "reading blue lock",
+    x: 425,
+    y: 205,
+    rotate: 3,
+    width: 120,
+    framed: true,
+  },
 ];
 
 export function LifeCanvas() {
