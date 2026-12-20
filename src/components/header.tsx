@@ -21,7 +21,10 @@ export function Header({ onNavigate }: HeaderProps) {
   const [activeId, setActiveId] = useState("top");
   const [scrolled, setScrolled] = useState(false);
   const [mobileTocVisible, setMobileTocVisible] = useState(false);
+  const [scrubbing, setScrubbing] = useState(false);
   const hideTocTimerRef = useRef<number | null>(null);
+  const tocRef = useRef<HTMLElement | null>(null);
+  const lastScrubIdRef = useRef<string | null>(null);
 
   const revealMobileToc = () => {
     setMobileTocVisible(true);
@@ -29,6 +32,23 @@ export function Header({ onNavigate }: HeaderProps) {
     hideTocTimerRef.current = window.setTimeout(() => {
       setMobileTocVisible(false);
     }, 1800);
+  };
+
+  const scrubToTouchY = (clientY: number) => {
+    const nav = tocRef.current;
+    if (!nav) return;
+    const rect = nav.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(0.999, (clientY - rect.top) / Math.max(1, rect.height)));
+    const idx = Math.floor(ratio * SECTIONS.length);
+    const target = SECTIONS[idx];
+    if (!target || target.id === lastScrubIdRef.current) return;
+    lastScrubIdRef.current = target.id;
+    setActiveId(target.id);
+    if (target.id === "top") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      onNavigate(target.id);
+    }
   };
 
   useEffect(() => {
@@ -126,13 +146,29 @@ export function Header({ onNavigate }: HeaderProps) {
         </button>
       </div>
 
-      {/* Notion-style floating left-side TOC (always on desktop; pops in on mobile scroll and hides after 1.8s delay) */}
+      {/* Notion-style floating left-side TOC (always on desktop; slide up/down on mobile) */}
       <nav
+        ref={tocRef}
         aria-label="Page sections"
-        onTouchStart={revealMobileToc}
+        onTouchStart={(e) => {
+          setScrubbing(true);
+          revealMobileToc();
+          if (e.touches[0]) scrubToTouchY(e.touches[0].clientY);
+        }}
+        onTouchMove={(e) => {
+          if (e.touches[0]) {
+            revealMobileToc();
+            scrubToTouchY(e.touches[0].clientY);
+          }
+        }}
+        onTouchEnd={() => {
+          setScrubbing(false);
+          lastScrubIdRef.current = null;
+          revealMobileToc();
+        }}
         className={[
-          "group/toc fixed top-1/2 left-2.5 z-40 flex -translate-y-1/2 flex-col gap-2.5 transition-all duration-300 lg:pointer-events-auto lg:left-5 lg:translate-x-0 lg:opacity-100",
-          mobileTocVisible
+          "group/toc fixed top-1/2 left-2.5 z-40 flex -translate-y-1/2 touch-none flex-col gap-2.5 py-2 pr-3 transition-all duration-300 lg:pointer-events-auto lg:left-5 lg:translate-x-0 lg:touch-auto lg:opacity-100",
+          mobileTocVisible || scrubbing
             ? "pointer-events-auto translate-x-0 opacity-95"
             : "pointer-events-none -translate-x-4 opacity-0",
         ].join(" ")}
@@ -163,13 +199,17 @@ export function Header({ onNavigate }: HeaderProps) {
                 ].join(" ")}
               />
 
-              {/* Label revealed smoothly on hover */}
+              {/* Label revealed smoothly on hover or while scrubbing on mobile */}
               <span
                 className={[
                   "pointer-events-none font-mono text-micro transition-all duration-200 group-hover/toc:pointer-events-auto group-hover/toc:translate-x-0 group-hover/toc:opacity-100",
-                  isActive
-                    ? "translate-x-0 text-[#FFE3B3] opacity-90"
-                    : "-translate-x-1.5 text-muted-foreground opacity-0 group-hover/item:text-foreground",
+                  scrubbing
+                    ? isActive
+                      ? "translate-x-0 text-[#FFE3B3] opacity-100"
+                      : "translate-x-0 text-muted-foreground opacity-75"
+                    : isActive
+                      ? "translate-x-0 text-[#FFE3B3] opacity-90"
+                      : "-translate-x-1.5 text-muted-foreground opacity-0 group-hover/item:text-foreground",
                 ].join(" ")}
               >
                 {label}
