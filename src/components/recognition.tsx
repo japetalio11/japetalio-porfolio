@@ -1,6 +1,4 @@
-import { useState } from "react";
 import { motion } from "motion/react";
-import { ArrowCounterClockwise } from "@phosphor-icons/react";
 import { AWARDS, CERTIFICATIONS } from "@/data/portfolio";
 import { TypingTitle } from "@/components/scroll-effects";
 
@@ -13,20 +11,6 @@ const AWARD_IMAGES: Record<string, string> = {
 };
 
 export function Recognition() {
-  const [fallen, setFallen] = useState<Record<string, { dir: number; rot: number }>>({});
-  const fallenCount = Object.keys(fallen).length;
-
-  const dropBlock = (title: string, idx: number, dirHint = 0) => {
-    setFallen((prev) => {
-      if (prev[title]) return prev;
-      const dir = dirHint !== 0 ? Math.sign(dirHint) : idx % 2 === 0 ? -1 : 1;
-      return {
-        ...prev,
-        [title]: { dir, rot: dir * (18 + (idx % 4) * 9) },
-      };
-    });
-  };
-
   return (
     <>
       {/* Separate Section 1: Honors & Awards */}
@@ -123,82 +107,32 @@ export function Recognition() {
         </div>
       </section>
 
-      {/* Separate Section 2: Certifications — interactive Jenga pull-and-fall */}
+      {/* Separate Section 2: Certifications */}
       <section id="certifications" className="scroll-mt-20 py-10 sm:py-12">
-        <div className="mb-5 flex items-end justify-between gap-4">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 font-mono text-micro uppercase tracking-widest text-muted-foreground">
-              <span>certifications</span>
-              <span className="opacity-50">· pull a block</span>
-            </div>
-            <TypingTitle text="programs & credentials" />
+        <div className="mb-5 space-y-1">
+          <div className="font-mono text-micro uppercase tracking-widest text-muted-foreground">
+            certifications
           </div>
-
-          {fallenCount > 0 && (
-            <button
-              type="button"
-              data-cursor="pointer"
-              onClick={() => setFallen({})}
-              className="link-underline inline-flex items-center gap-1.5 font-mono text-micro text-[var(--accent-3)] transition-colors hover:text-[var(--accent-4)]"
-            >
-              <ArrowCounterClockwise size={13} weight="bold" />
-              <span>reset stack</span>
-            </button>
-          )}
+          <TypingTitle text="programs & credentials" />
         </div>
 
-        <div className="flex min-h-[120px] flex-wrap gap-3.5 pt-1">
+        <div className="flex flex-wrap gap-3.5 pt-1">
           {CERTIFICATIONS.map((cert, idx) => {
             const tilts = [-1.5, 1.8, -2, 1.2, -1.2, 2, -0.8];
             const shadows = ["#CA2851", "#FF6766", "#FFB173"];
             const tilt = tilts[idx % tilts.length];
             const shadowColor = shadows[idx % shadows.length];
-            const dropState = fallen[cert.title];
-            const wobble = !dropState && fallenCount >= 2 ? (idx % 2 === 0 ? 1.2 : -1.2) : 0;
 
             return (
               <motion.div
                 key={cert.title}
-                drag={!dropState}
-                dragElastic={0.4}
-                dragSnapToOrigin
-                onDragEnd={(_, info) => {
-                  const dist = Math.hypot(info.offset.x, info.offset.y);
-                  if (dist > 32) {
-                    dropBlock(cert.title, idx, info.offset.x);
-                  }
-                }}
-                onClick={() => {
-                  if (!dropState) dropBlock(cert.title, idx);
-                }}
                 initial={{ opacity: 0, y: 8, rotate: tilt }}
-                animate={
-                  dropState
-                    ? {
-                        y: 340,
-                        x: dropState.dir * 48,
-                        rotate: dropState.rot,
-                        opacity: 0,
-                      }
-                    : {
-                        opacity: 1,
-                        y: 0,
-                        x: 0,
-                        rotate: tilt + wobble,
-                      }
-                }
-                whileHover={!dropState ? { rotate: 0, y: -3, scale: 1.03 } : undefined}
-                whileDrag={{ scale: 1.06, zIndex: 40, cursor: "grabbing" }}
-                transition={
-                  dropState
-                    ? { duration: 0.65, ease: [0.55, 0.055, 0.675, 0.19] }
-                    : { type: "spring", stiffness: 320, damping: 24 }
-                }
+                whileInView={{ opacity: 1, y: 0, rotate: tilt }}
+                viewport={{ once: false, margin: "-40px" }}
+                whileHover={{ rotate: 0, y: -3, scale: 1.03 }}
+                transition={{ duration: 0.25, delay: idx * 0.04 }}
                 style={{ boxShadow: `3px 3px 0px ${shadowColor}` }}
-                className={[
-                  "inline-flex cursor-grab items-center gap-1.5 rounded-none border-[1.5px] border-foreground bg-card px-3.5 py-2 font-mono text-micro text-foreground select-none active:cursor-grabbing",
-                  dropState ? "pointer-events-none" : "",
-                ].join(" ")}
+                className="inline-flex items-center gap-1.5 rounded-none border-[1.5px] border-foreground bg-card px-3.5 py-2 font-mono text-micro text-foreground select-none"
               >
                 <span>{cert.title}</span>
                 <span className="text-muted-foreground">· {cert.issuer}</span>
