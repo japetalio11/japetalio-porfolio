@@ -28,15 +28,26 @@ export function ContactFooter() {
           </span>
         </h2>
 
-        <a
-          href={`mailto:${SITE_META.email}`}
-          data-cursor="pointer"
+        <button
+          type="button"
+          data-cursor="copy"
+          data-cursor-copied={copied ? "true" : "false"}
+          onClick={handleCopyEmail}
           style={{ boxShadow: "3px 3px 0px var(--accent-1)" }}
           className="mt-5 inline-flex h-11 items-center gap-2 rounded-none border-[1.5px] border-foreground bg-[var(--accent-4)] px-6 font-mono text-body font-medium text-[#0B0A0A] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[var(--accent-3)]"
         >
-          <span>get in touch</span>
-          <ArrowUpRight size={15} weight="bold" />
-        </a>
+          {copied ? (
+            <>
+              <Check size={15} weight="bold" className="text-[#10B981]" />
+              <span>copied email</span>
+            </>
+          ) : (
+            <>
+              <span>get in touch</span>
+              <ArrowUpRight size={15} weight="bold" />
+            </>
+          )}
+        </button>
       </div>
 
       {/* Large 8-bit animation banner in footer */}
