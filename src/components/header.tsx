@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Palette } from "@phosphor-icons/react";
 import { useTheme } from "@/components/theme-provider";
 
@@ -7,7 +7,7 @@ interface HeaderProps {
 }
 
 const SECTIONS = [
-  { id: "top", label: "intro" },
+  { id: "top", label: "about me" },
   { id: "experience", label: "experience" },
   { id: "work", label: "work" },
   { id: "awards", label: "awards" },
@@ -20,12 +20,33 @@ export function Header({ onNavigate }: HeaderProps) {
   const { theme, toggleTheme } = useTheme();
   const [activeId, setActiveId] = useState("top");
   const [scrolled, setScrolled] = useState(false);
+  const [mobileTocVisible, setMobileTocVisible] = useState(false);
+  const hideTocTimerRef = useRef<number | null>(null);
+
+  const revealMobileToc = () => {
+    setMobileTocVisible(true);
+    if (hideTocTimerRef.current) window.clearTimeout(hideTocTimerRef.current);
+    hideTocTimerRef.current = window.setTimeout(() => {
+      setMobileTocVisible(false);
+    }, 1800);
+  };
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    const onScroll = () => {
+      const isScrolled = window.scrollY > 16;
+      setScrolled(isScrolled);
+      if (isScrolled) {
+        revealMobileToc();
+      } else {
+        setMobileTocVisible(false);
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (hideTocTimerRef.current) window.clearTimeout(hideTocTimerRef.current);
+    };
   }, []);
 
   useEffect(() => {
@@ -105,12 +126,15 @@ export function Header({ onNavigate }: HeaderProps) {
         </button>
       </div>
 
-      {/* Notion-style floating left-side TOC (always on desktop, fades in on scroll for mobile) */}
+      {/* Notion-style floating left-side TOC (always on desktop; pops in on mobile scroll and hides after 1.8s delay) */}
       <nav
         aria-label="Page sections"
+        onTouchStart={revealMobileToc}
         className={[
-          "group/toc fixed top-1/2 left-2.5 z-40 flex -translate-y-1/2 flex-col gap-2.5 transition-opacity duration-300 lg:left-5 lg:opacity-100",
-          scrolled ? "opacity-90" : "pointer-events-none opacity-0 lg:pointer-events-auto",
+          "group/toc fixed top-1/2 left-2.5 z-40 flex -translate-y-1/2 flex-col gap-2.5 transition-all duration-300 lg:pointer-events-auto lg:left-5 lg:translate-x-0 lg:opacity-100",
+          mobileTocVisible
+            ? "pointer-events-auto translate-x-0 opacity-95"
+            : "pointer-events-none -translate-x-4 opacity-0",
         ].join(" ")}
       >
         {SECTIONS.map(({ id, label }) => {
