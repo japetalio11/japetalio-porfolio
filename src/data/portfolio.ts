@@ -57,7 +57,7 @@ export const SITE_META = {
   cvPath: "/JAP_CV.pdf",
   socials: [
     { label: "GitHub", href: "https://github.com/josephangelopetalio" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/josephangelopetalio" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/japetalio" },
   ],
 };
 

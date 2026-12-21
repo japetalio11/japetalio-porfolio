@@ -72,6 +72,17 @@ export function ContactFooter() {
           </button>
 
           <a
+            href="https://www.linkedin.com/in/japetalio"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="pointer"
+            className="link-underline gap-1 font-mono text-micro text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <span>linkedin</span>
+            <ArrowUpRight size={12} weight="bold" />
+          </a>
+
+          <a
             href={SITE_META.cvPath}
             target="_blank"
             rel="noopener noreferrer"
