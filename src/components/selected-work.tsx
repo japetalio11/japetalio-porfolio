@@ -35,16 +35,26 @@ export function SelectedWork() {
     if (reduced) return;
 
     let rafId = 0;
-    const speed = 0.7; // px per frame moving right to left
+    let lastTime = performance.now();
+    let carry = 0;
+    const pxPerSec = 55; // smooth, frame-rate independent right-to-left drift
 
-    const tick = () => {
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
       if (!pausedRef.current && !draggingRef.current && el) {
-        el.scrollLeft += speed;
-        const half = el.scrollWidth / 2;
-        if (el.scrollLeft >= half) {
-          el.scrollLeft -= half;
-        } else if (el.scrollLeft <= 0) {
-          el.scrollLeft += half;
+        carry += pxPerSec * dt;
+        const step = Math.trunc(carry);
+        if (step >= 1) {
+          carry -= step;
+          el.scrollLeft += step;
+          const half = el.scrollWidth / 2;
+          if (el.scrollLeft >= half) {
+            el.scrollLeft -= half;
+          } else if (el.scrollLeft <= 0) {
+            el.scrollLeft += half;
+          }
         }
       }
       rafId = requestAnimationFrame(tick);
