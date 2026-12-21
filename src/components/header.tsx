@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Palette } from "@phosphor-icons/react";
 import { useTheme } from "@/components/theme-provider";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 interface HeaderProps {
   onNavigate: (sectionId: string) => void;
@@ -139,26 +140,30 @@ export function Header({ onNavigate }: HeaderProps) {
             <span>available for work</span>
           </div>
 
-          <button
-            type="button"
-            data-cursor="pointer"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === "marple" ? "Forest" : "Marple"} theme`}
-            title={`Switch theme [T] — currently ${theme}`}
-            style={{
-              boxShadow: theme === "forest" ? "3px 3px 0px #6B9071" : "3px 3px 0px #CA2851",
-            }}
-            className="inline-flex h-8 items-center gap-2 rounded-none border-[1.5px] border-foreground bg-card/95 px-2.5 font-mono text-micro text-foreground backdrop-blur-md transition-transform duration-150 hover:-translate-y-0.5"
-          >
-            <Palette size={14} weight="duotone" className="text-[var(--accent-3)]" />
-            <span className="hidden sm:inline">{theme}</span>
-            <span
-              className="h-2.5 w-2.5 rounded-none"
+          <Tooltip>
+            <TooltipTrigger
+              type="button"
+              data-cursor="pointer"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === "marple" ? "Forest" : "Marple"} theme`}
               style={{
-                backgroundColor: theme === "forest" ? "#6B9071" : "#CA2851",
+                boxShadow: theme === "forest" ? "3px 3px 0px #6B9071" : "3px 3px 0px #CA2851",
               }}
-            />
-          </button>
+              className="inline-flex h-8 items-center gap-2 rounded-none border-[1.5px] border-foreground bg-card/95 px-2.5 font-mono text-micro text-foreground backdrop-blur-md transition-transform duration-150 hover:-translate-y-0.5"
+            >
+              <Palette size={14} weight="duotone" className="text-[var(--accent-3)]" />
+              <span className="hidden sm:inline">{theme}</span>
+              <span
+                className="h-2.5 w-2.5 rounded-none"
+                style={{
+                  backgroundColor: theme === "forest" ? "#6B9071" : "#CA2851",
+                }}
+              />
+            </TooltipTrigger>
+            <TooltipContent side="bottom" align="end" sideOffset={8}>
+              switch theme [T] — currently {theme}
+            </TooltipContent>
+          </Tooltip>
         </div>
       </div>
 

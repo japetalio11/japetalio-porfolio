@@ -290,7 +290,12 @@ export function Hero() {
                     ].join(" ")}
                   />
                 </TooltipTrigger>
-                <TooltipContent sideOffset={8}>{label}</TooltipContent>
+                <TooltipContent
+                  sideOffset={6}
+                  className="border border-border bg-[#FFE3B3] font-mono text-[11px] font-medium text-[#1D1B1A]"
+                >
+                  {label}
+                </TooltipContent>
               </Tooltip>
             ))}
 
