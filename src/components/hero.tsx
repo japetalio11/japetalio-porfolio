@@ -5,6 +5,7 @@ import {
   Check,
   Copy,
   Cpu,
+  LinkedinLogo,
   Moon,
   PenNib,
   Sun,
@@ -221,6 +222,19 @@ export function Hero() {
           >
             <span>download cv</span>
             <ArrowUpRight size={15} weight="bold" />
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/japetalio"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+            data-cursor="pointer"
+            style={{ boxShadow: "3px 3px 0px var(--accent-1)" }}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-none border-[1.5px] border-foreground bg-card text-foreground transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[var(--accent-4)] hover:text-[#1D1B1A]"
+          >
+            <LinkedinLogo size={20} weight="fill" />
           </a>
 
           <button
