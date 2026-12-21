@@ -156,12 +156,13 @@ export function LifeCanvas() {
               }}
               className="group absolute top-0 left-0 cursor-grab select-none active:cursor-grabbing"
             >
-              {/* Hover title popup */}
-              <div
-                style={{ boxShadow: "2px 2px 0px #CA2851" }}
-                className="pointer-events-none absolute -top-9 left-1/2 z-20 -translate-x-1/2 translate-y-1.5 whitespace-nowrap rounded-none border border-[#0B0A0A] bg-[#FFE3B3] px-2.5 py-1 font-mono text-micro font-medium text-[#0B0A0A] opacity-0 transition-all duration-150 group-hover:translate-y-0 group-hover:opacity-100"
-              >
+              {/* Hover tooltip matching site-wide tooltip design */}
+              <div className="pointer-events-none absolute -top-10 left-1/2 z-20 -translate-x-1/2 translate-y-1.5 whitespace-nowrap rounded-md border border-border bg-[#FFE3B3] px-3 py-1.5 font-mono text-[11px] font-medium text-[#1D1B1A] opacity-0 transition-all duration-150 group-hover:translate-y-0 group-hover:opacity-100">
                 {sticker.label}
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-1 left-1/2 size-2.5 -translate-x-1/2 rotate-45 rounded-[2px] bg-[#FFE3B3]"
+                />
               </div>
 
               <img
