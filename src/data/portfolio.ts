@@ -181,7 +181,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "clerqy",
     index: "05",
-    name: "CLERQY",
+    name: "Clerq",
     role: "Full Stack Developer",
     year: "2024",
     status: "shipped",
